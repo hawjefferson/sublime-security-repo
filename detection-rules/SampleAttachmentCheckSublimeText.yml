@@ -7,6 +7,6 @@ source: |
   and any(attachments,
 	  .file_extension in $file_extensions_common_archives and
 	  any(file.explode(.),
-		any(.scan.yara.matches, .name == "SublimeStandardTestString")
+			any(.scan.yara.matches, .name == "SublimeStandardTestString")
 	  )
   )
