@@ -1,0 +1,12 @@
+name: "Check contents in Attachment if they contain Sublime String"
+description: "This rule checks if the attachment in the email contains Sublime string"
+type: "rule"
+severity: "low"
+source: |
+  type.inbound
+  and any(attachments,
+	  .file_extension in $file_extensions_common_archives and
+	  any(file.explode(.),
+		any(.scan.yara.matches, .name == "SublimeStandardTestString")
+	  )
+  )
