@@ -1,8 +1,10 @@
-name: "Check if Emoji in the body or subject"
-description: "This rule detects if there is emojis within the subject or body of the email"
+name: "Check Emoji in subject or body"
+description: "This rule checks if there is emoji characters in the body or subject of the email"
 type: "rule"
 severity: "low"
-and (
+source: |
+    type.inbound
+    and (
     regex.contains(body.plain.raw, '[\x{1F300}-\x{1F5FF}\x{1F600}-\x{1F64F}\x{1F680}-\x{1F6FF}\x{1F700}-\x{1F77F}\x{1F780}-\x{1F7FF}\x{1F900}-\x{1F9FF}\x{2600}-\x{26FF}\x{2700}-\x{27BF}\x{2300}-\x{23FF}]')
     or regex.contains(subject.subject, '[\x{1F300}-\x{1F5FF}\x{1F600}-\x{1F64F}\x{1F680}-\x{1F6FF}\x{1F700}-\x{1F77F}\x{1F780}-\x{1F7FF}\x{1F900}-\x{1F9FF}\x{2600}-\x{26FF}\x{2700}-\x{27BF}\x{2300}-\x{23FF}]')
-)
+    ) 
