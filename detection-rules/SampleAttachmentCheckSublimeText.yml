@@ -4,9 +4,4 @@ type: "rule"
 severity: "low"
 source: |
   type.inbound
-  and any(attachments,
-	  .file_extension in $file_extensions_common_archives and
-	  any(file.explode(.),
-			any(.scan.yara.matches, .name == "SublimeStandardTestString")
-	  )
-  )
+  and any(attachments,.file_extension in $file_extensions_common_archives and any(file.explode(.), any(.scan.yara.matches, .name == "SublimeStandardTestString")))
