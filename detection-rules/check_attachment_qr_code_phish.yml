@@ -1,0 +1,12 @@
+name: "Check attachment contains qr code with user's email"
+description: "This rule checks if the attachment in the email contains a qr code with a potential phishing link"
+type: "rule"
+severity: "high"
+source: |
+    type.inbound
+    // other rule criteria
+    and any(attachments, .file_type == "pdf"
+        and (
+            any(file.explode(.), .scan.qr.type == "url"
+                and any(recipients.to,
+                    strings.icontains(..scan.qr.data,.email.email)))))

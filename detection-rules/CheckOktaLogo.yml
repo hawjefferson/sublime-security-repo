@@ -1,0 +1,10 @@
+name: "Check for Okta Logo"
+description: "This rule checks if email has Okta branding"
+type: "rule"
+severity: "low"
+source: |
+    // Check for an embedded Okta logo
+    type.inbound and 
+    any(ml.logo_detect(file.message_screenshot()).brands, 
+        .name == "Okta" and .confidence in ("medium", "high")
+    )

@@ -1,0 +1,9 @@
+name: "Check recipeint email in email body links"
+description: "This rule checks if any links within the email body has the recipient's email. This is high likely to be a phishing email"
+type: "rule"
+severity: "high"
+source: |
+  type.inbound
+  // other rule criteria
+  and any(body.links,
+            any(recipients.to, strings.icontains(..href_url.url, .email.email)))
