@@ -1,0 +1,36 @@
+name: "Outbound message with potential accidental external recipient (single-recipient external domain among multiple To recipients)"
+description: |
+  Detects outbound messages with more than three To recipients where at least one external recipient
+  is the only person at their domain. When most recipients cluster by domain, a lone address at an
+  unrelated external domain is often a mis-selected autocomplete entry or a wrongly added contact.
+  Sending to an unintended external party can expose confidential information, so this rule flags
+  the message for review. Internal recipients are never flagged as the outlier, so the rule focuses
+  on data leaving the organization.
+type: "rule"
+severity: "medium"
+source: |
+  type.outbound
+  // Only evaluate messages with more than 3 To recipients
+  and length(recipients.to) > 3
+  // At least one EXTERNAL To recipient is the only one at their domain
+  and any(recipients.to,
+    .email.domain.valid
+    and .email.domain.domain not in $org_domains
+    and length(
+      filter(recipients.to,
+        .email.domain.root_domain == ..email.domain.root_domain
+      )
+    ) == 1
+  )
+attack_types: []
+tactics_and_techniques: []
+detection_methods:
+  - "Header analysis"
+tags:
+  - "Outbound"
+  - "Data loss prevention"
+  - "Misdirected email"
+authors:
+  - name: "Jefferson Haw"
+references:
+  - "https://docs.sublime.security/docs"
